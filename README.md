@@ -75,6 +75,24 @@ KEYSTORE=/path/to/key.jks KEYSTORE_PASS=xxx KEY_ALIAS=xxx ./build.sh
 
 签名密钥不在仓库里（`.gitignore` 已排除 `*.jks`），请自行保管。
 
+### GitHub Actions 自动构建
+
+`.github/workflows/build.yml` 会在以下情况自动构建：
+
+- 推送到 `main` 或提交 PR：构建 APK，在 Actions 运行页面的 **Artifacts** 中下载；
+- 推送 `v*` 标签（如 `git tag v2.0 && git push origin v2.0`）：构建后自动创建 Release 并附上 APK；
+- Actions 页面手动点 **Run workflow**。
+
+要让自动构建的 APK 和已安装版本签名一致（才能覆盖安装），在仓库 **Settings → Secrets and variables → Actions** 中添加：
+
+| Secret | 内容 |
+|---|---|
+| `KEYSTORE_BASE64` | `base64 -w0 key.jks` 的输出（macOS：`base64 -i key.jks`） |
+| `KEYSTORE_PASS` | 密钥库密码 |
+| `KEY_ALIAS` | 密钥别名 |
+
+未配置时会用临时生成的密钥签名，这样的 APK 无法覆盖安装已有版本。
+
 ## 目录
 
 ```
