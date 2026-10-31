@@ -1,0 +1,16 @@
+version: 2.9.3
+apkFileName: yomifix.apk
+isFrameworkApk: false
+usesFramework:
+  ids:
+  - 1
+sdkInfo:
+  minSdkVersion: 26
+  targetSdkVersion: 28
+packageInfo:
+  forcedPackageId: 127
+versionInfo:
+  versionCode: 2
+  versionName: 2.0
+doNotCompress:
+- arsc

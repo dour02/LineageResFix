@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Lineage资源冲突修复</string>
+    <string name="desc">在作用域内应用的进程中移除 org.lineageos.platform-res（package id 0x3f），修复插件化应用因资源ID 0x3f 冲突导致的闪退</string>
+</resources>
