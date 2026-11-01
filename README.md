@@ -1,6 +1,9 @@
 # LineageResFix
 
-一个 LSPosed 模块，修复插件化 App 在 LineageOS（及其衍生系统）上因**资源 ID 0x3f 冲突**导致的闪退。
+一个 Xposed 模块（**libxposed 现代 API，minApiVersion 101 / targetApiVersion 102**），修复插件化 App 在 LineageOS（及其衍生系统）上因**资源 ID 0x3f 冲突**导致的闪退。
+
+> 需要支持 libxposed API 101/102 的框架（如新版 LSPosed）。
+> 只支持旧版 `de.robv.android.xposed` API（82~93）的框架，请使用 `v2.0` 标签对应的旧版本。
 
 最初用于修复 **Yo语音（com.yy.yomi）进频道闪退**。
 
@@ -20,10 +23,10 @@ MIUI、ColorOS、HarmonyOS 等国产 ROM 没有 0x3f 的系统资源包，所以
 
 ## 模块做了什么
 
-只在 LSPosed **作用域内**应用的进程中：
+只在**作用域内**应用的进程中（`onModuleLoaded` 时执行，系统服务进程直接跳过）：
 
 1. 从 `AssetManager.sSystemApkAssets` / `sSystemApkAssetsSet` / `sSystem` 中移除 `org.lineageos.platform-res.apk`，之后新建的 AssetManager 都不再包含它；
-2. 兜底：hook `AssetManager$Builder.build` 和 `AssetManager.addAssetPathInternal`，在模块生效前已创建的 AssetManager 中若仍含该资源包，再清理一次；
+2. 兜底：通过 `hook(...).intercept(...)` 拦截 `AssetManager$Builder.build` 和 `AssetManager.addAssetPathInternal`，在模块生效前已创建的 AssetManager 中若仍含该资源包，再清理一次；
 3. LineageOS 的 `Camera.shouldExposeAuxCamera` 和 `SurfaceUtils.isPrivilegedApp` 会读取 Lineage 资源，资源被移除后若抛异常，按普通第三方应用处理（返回 `false`）。
 
 系统和未勾选的应用不受影响。
@@ -42,13 +45,13 @@ MIUI、ColorOS、HarmonyOS 等国产 ROM 没有 0x3f 的系统资源包，所以
 ## 使用
 
 1. 安装 APK（构建产物，或 Releases 中的文件）；
-2. LSPosed 管理器中启用模块，作用域**只勾选出问题的第三方 App**；
+2. 在 LSPosed 管理器中启用模块。默认作用域是 Yo语音（`META-INF/xposed/scope.list`），可以再**勾选其他出问题的第三方 App**；
 3. 强行停止该 App 后重新打开；
-4. 在 LSPosed 日志中搜索 `[YomiLineageFix]` 确认生效：
+4. 在 LSPosed 日志中搜索 `LineageResFix` 确认生效：
 
    ```
-   [YomiLineageFix] loaded: com.yy.yomi / process com.yy.yomi
-   [YomiLineageFix] removed lineage res from system assets: N -> N-1
+   LineageResFix: loaded (process com.yy.yomi)
+   LineageResFix: removed lineage res from system assets: N -> N-1
    ```
 
 ## ⚠️ 注意
@@ -96,9 +99,9 @@ KEYSTORE=/path/to/key.jks KEYSTORE_PASS=xxx KEY_ALIAS=xxx ./build.sh
 ## 目录
 
 ```
-src/com/yomifix/MainHook.java   模块代码
-stubs/                          Xposed API 编译占位类（不打包）
-apk/                            AndroidManifest、资源、xposed_init、apktool.yml
+src/com/yomifix/MainModule.java  模块代码（继承 io.github.libxposed.api.XposedModule）
+stubs/                           libxposed API 编译占位类（不打包）
+apk/                             AndroidManifest、资源、META-INF/xposed、apktool.yml
 tools/signer/                   基于 apksig 的签名/校验工具
 build.sh                        构建脚本
 ```

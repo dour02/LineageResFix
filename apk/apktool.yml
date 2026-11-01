@@ -10,7 +10,11 @@ sdkInfo:
 packageInfo:
   forcedPackageId: 127
 versionInfo:
-  versionCode: 2
-  versionName: 2.0
+  versionCode: 3
+  versionName: 3.0
 doNotCompress:
 - arsc
+unknownFiles:
+  META-INF/xposed/java_init.list: '8'
+  META-INF/xposed/module.prop: '8'
+  META-INF/xposed/scope.list: '8'
