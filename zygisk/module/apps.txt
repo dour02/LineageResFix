@@ -1,0 +1,4 @@
+# LineageResFix：需要修复的应用包名，每行一个，# 开头为注释。
+# 修改后强行停止对应应用（或重启手机）即可生效。
+# 不要添加系统应用（设置、系统界面、LineageParts 等），它们依赖 Lineage 资源。
+com.yy.yomi

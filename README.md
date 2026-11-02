@@ -4,6 +4,8 @@
 
 > 需要支持 libxposed API 101/102 的框架（如新版 LSPosed）。
 > 只支持旧版 `de.robv.android.xposed` API（82~93）的框架，请使用 `v2.0` 标签对应的旧版本。
+>
+> **不想装 LSPosed？** 还有 Magisk / KernelSU / APatch 可直接刷入的 **Zygisk 版**，见 [`zygisk/`](zygisk/README.md)。
 
 最初用于修复 **Yo语音（com.yy.yomi）进频道闪退**。
 

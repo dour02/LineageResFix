@@ -4,3 +4,5 @@ tools/bin/
 *.keystore
 apk/classes.dex
 *.apk
+zygisk/third_party/
+zygisk/out/
