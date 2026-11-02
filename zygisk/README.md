@@ -55,7 +55,7 @@ su -c touch /data/adb/modules/lineageresfix/disable_camera_hook
 
 | 组件 | 作用 | 许可证 |
 |---|---|---|
-| `src/main.cpp` | Zygisk 入口：在 `preAppSpecialize` 读取 apps.txt，不在列表中的进程立即卸载本库 | — |
+| `src/main.cpp` | Zygisk 入口：在 `preAppSpecialize` 通过 root 伴生进程（companion）查询 apps.txt，不在列表中的进程立即卸载本库。不直接用 `getModuleDir()`，因为部分 SELinux 策略（如 KernelSU + ZygiskNext）不允许 zygote 读取模块目录 | — |
 | `src/asset_fix.cpp` | 在 `postAppSpecialize` 中通过 JNI 修改 `AssetManager.sSystemApkAssets` / `sSystemApkAssetsSet` / `sSystem`。此时 App 尚未 bindApplication，也不受隐藏 API 限制 | — |
 | `src/camera_hook.cpp` | 用 LSPlant 替换两个相机方法，回调类 `java/.../ReturnFalse.java` 编译为 dex 后嵌入 so | — |
 | `src/elf_symbols.cpp` | 按前缀查找 libart 符号（含 `.gnu_debugdata`），供 LSPlant 使用 | — |
